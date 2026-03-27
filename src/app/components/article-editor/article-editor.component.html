@@ -1,0 +1,19 @@
+<section class="editor">
+  <h2>{{ isEditMode ? 'Edit Article' : 'Create Article' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <label for="title">Title</label>
+    <input id="title" formControlName="title" placeholder="Article title" />
+
+    <label for="content">Content</label>
+    <textarea
+      id="content"
+      formControlName="content"
+      placeholder="Plain text article content"
+    ></textarea>
+
+    <button type="submit">
+      {{ isEditMode ? 'Save Changes' : 'Create Article' }}
+    </button>
+  </form>
+</section>

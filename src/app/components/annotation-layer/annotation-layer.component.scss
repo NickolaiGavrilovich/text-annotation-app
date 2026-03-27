@@ -1,0 +1,17 @@
+.annotation-layer {
+  font-size: 16px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #111827;
+  cursor: text;
+}
+
+:host ::ng-deep .annotation-highlight {
+  border-bottom: 2px solid transparent;
+  border-radius: 2px;
+}
+
+:host ::ng-deep .annotation-highlight.is-active {
+  box-shadow: inset 0 -3px 0 rgba(30, 41, 59, 0.9);
+}

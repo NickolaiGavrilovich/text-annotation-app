@@ -1,0 +1,23 @@
+<div class="article-list">
+  <div class="article-list__header">
+    <h2>Articles</h2>
+    <a class="create-button" routerLink="/articles/new">New</a>
+  </div>
+
+  <ul>
+    <li *ngFor="let article of articles; trackBy: trackById">
+      <a class="article-link" [routerLink]="['/articles', article.id, 'view']">
+        <span class="article-title">{{ article.title }}</span>
+        <span class="article-meta">{{ article.annotations.length }} annotations</span>
+      </a>
+
+      <button
+        type="button"
+        class="delete-button"
+        (click)="deleteArticle(article.id, $event)"
+      >
+        Delete
+      </button>
+    </li>
+  </ul>
+</div>

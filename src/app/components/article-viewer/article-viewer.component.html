@@ -1,0 +1,105 @@
+<section *ngIf="article; else placeholder" class="viewer" #viewerRoot>
+  <header class="viewer__header">
+    <h2>{{ article.title }}</h2>
+    <div class="viewer__actions">
+      <button type="button" class="secondary" (click)="editArticle()">Edit</button>
+      <button type="button" class="danger" (click)="deleteArticle()">Delete</button>
+    </div>
+  </header>
+
+  <div class="viewer__content-layout">
+    <div class="viewer__article">
+      <app-annotation-layer
+        [text]="article.content"
+        [annotations]="article.annotations"
+        [activeAnnotationId]="selectedAnnotationId"
+        (selectionCreated)="onSelection($event)"
+        (annotationHover)="onAnnotationHover($event)"
+        (annotationMove)="onAnnotationMove($event)"
+        (annotationLeave)="onAnnotationLeave()"
+        (annotationClick)="selectAnnotation($event)"
+      ></app-annotation-layer>
+    </div>
+
+    <aside class="annotation-panel">
+      <header class="annotation-panel__header">
+        <h3>Comments</h3>
+        <span>{{ article.annotations.length }}</span>
+      </header>
+
+      <div class="annotation-empty" *ngIf="article.annotations.length === 0">
+        Select text to create your first annotation.
+      </div>
+
+      <div
+        class="annotation-thread"
+        *ngFor="let annotation of getSortedAnnotations(); trackBy: trackByAnnotationId"
+        [class.is-selected]="selectedAnnotationId === annotation.id"
+        (click)="selectAnnotation(annotation)"
+      >
+        <div class="annotation-thread__top">
+          <span
+            class="annotation-thread__dot"
+            [style.backgroundColor]="annotation.color"
+          ></span>
+          <span class="annotation-thread__range">
+            {{ annotation.startOffset }}-{{ annotation.endOffset }}
+          </span>
+        </div>
+
+        <p class="annotation-thread__quote">"{{ annotation.selectedText }}"</p>
+        <p class="annotation-thread__comment">{{ annotation.comment || 'No comment' }}</p>
+
+        <div class="annotation-thread__actions">
+          <button
+            type="button"
+            class="secondary"
+            (click)="startEditAnnotation(annotation); $event.stopPropagation()"
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            class="danger"
+            (click)="deleteAnnotation(annotation.id); $event.stopPropagation()"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div
+    *ngIf="toolbar.visible"
+    class="annotation-toolbar"
+    [style.left.px]="toolbar.x"
+    [style.top.px]="toolbar.y"
+  >
+    <input type="color" [(ngModel)]="toolbar.color" />
+    <input
+      type="text"
+      [(ngModel)]="toolbar.comment"
+      placeholder="Annotation comment"
+    />
+    <button type="button" (click)="saveAnnotation()">
+      {{ toolbar.mode === 'edit' ? 'Update' : 'Save' }}
+    </button>
+    <button type="button" class="secondary" (click)="cancelEditAnnotation()">Cancel</button>
+  </div>
+
+  <app-tooltip
+    [visible]="tooltip.visible"
+    [text]="tooltip.text"
+    [x]="tooltip.x"
+    [y]="tooltip.y"
+  ></app-tooltip>
+
+</section>
+
+<ng-template #placeholder>
+  <section class="placeholder">
+    <h3>Select an article</h3>
+    <p>Choose an article in the left panel or create a new one.</p>
+  </section>
+</ng-template>

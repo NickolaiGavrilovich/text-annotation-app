@@ -1,0 +1,79 @@
+.annotation-editor {
+  position: absolute;
+  background: #fff;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 1001;
+  width: 240px;
+
+  textarea {
+    width: 100%;
+    height: 60px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    padding: 6px 8px;
+    resize: none;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    &:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+    }
+  }
+
+  .colors {
+    display: flex;
+    margin: 6px 0;
+    gap: 6px;
+
+    span {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s;
+      &:hover {
+        transform: scale(1.15);
+      }
+      &.selected {
+        border: 2px solid #111827;
+      }
+    }
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 4px;
+
+    button {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s;
+
+      &:first-child {
+        background: #4f46e5;
+        color: #fff;
+        &:hover {
+          background: #4338ca;
+        }
+      }
+
+      &:last-child {
+        background: #ef4444;
+        color: #fff;
+        &:hover {
+          background: #dc2626;
+        }
+      }
+    }
+  }
+}

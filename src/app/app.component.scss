@@ -1,0 +1,16 @@
+.app-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+}
+
+.sidebar {
+  border-right: 1px solid #e5e7eb;
+  background: #f8fafc;
+  padding: 16px;
+}
+
+.workspace {
+  padding: 24px;
+  background: #fff;
+}

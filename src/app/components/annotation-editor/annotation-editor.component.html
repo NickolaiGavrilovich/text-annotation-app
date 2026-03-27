@@ -1,0 +1,22 @@
+<div
+  *ngIf="visible"
+  class="annotation-editor"
+  [style.left.px]="x"
+  [style.top.px]="y"
+>
+  <textarea [(ngModel)]="note" placeholder="Введите комментарий"></textarea>
+
+  <div class="colors">
+    <span
+      *ngFor="let c of colors"
+      [style.background]="c"
+      (click)="color = c"
+      [class.selected]="color === c"
+    ></span>
+  </div>
+
+  <div class="actions">
+    <button (click)="onSave()">Сохранить</button>
+    <button (click)="onCancel()">Отмена</button>
+  </div>
+</div>
